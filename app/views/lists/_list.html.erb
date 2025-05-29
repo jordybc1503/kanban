@@ -1,0 +1,29 @@
+<turbo-frame id="list_<%= list.id %>">
+  <div class="flex h-full flex-col justify-around border border-gray-600">
+    <div class="flex-grow p-2">
+      <h3 class="text-lg font-bold mb-2"><%= list.name %></h3>
+      <!-- List content goes here -->
+      <div class="grid grid-cols-1">
+        <%= turbo_frame_tag "list_#{list.id}_cards" do %>
+          <!-- Render each card in the list -->
+          <%= render list.cards %>
+        <% end %>
+      </div>
+
+    </div>
+
+
+  <!-- Form to add a new card -->
+
+  <%= form_with model: [list, Card.new], local: false do |f| %>
+    <div class="mt-4 p-2 border border-gray-300 rounded-md bg-white shadow-sm">
+      <%= f.label :title, "Add a new card", class: "block text-sm font-medium text-gray-700" %>
+      <%= f.text_field :title, class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", placeholder: "Card title" %>
+      <%= f.submit "Add Card", class: "mt-2 inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+    </div>
+  <% end %>
+
+
+  </div>
+
+</turbo-frame>

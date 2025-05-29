@@ -1,0 +1,22 @@
+<turbo-frame id="<%= dom_id(card) %>" >
+  <div class="card bg-gray-100 shadow-lg rounded-xl p-6 col-span-1 mt-4">
+    <div class="card-header mb-6">
+      <h3 class="text-xl font-semibold text-gray-900"><%= card.title %></h3>
+      <p class="text-base text-gray-700"><%= card.description %></p>
+    </div>
+    <div class="card-footer flex justify-between items-center text-base text-gray-600">
+      <!-- mover izquierda / derecha -->
+      <% left  = card.list.previous %>
+      <% right = card.list.next %>
+
+      <%= button_to "⬅️", move_card_path(card, to: left),  method: :patch,
+            data: { turbo_stream: true }, disabled: left.blank?  %>
+
+      <%= button_to "➡️", move_card_path(card, to: right), method: :patch,
+            data: { turbo_stream: true }, disabled: right.blank? %>
+
+      <%= button_to "🗑️", card_path(card), method: :delete,
+            data: { confirm: "Eliminar?", turbo_stream: true } %>
+    </div>
+  </div>
+</turbo-frame>

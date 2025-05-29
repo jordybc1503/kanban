@@ -1,0 +1,15 @@
+<%= form_with model: board, local: true do |f| %>
+  <div class="mb-4">
+    <%= f.label :name %>
+    <%= f.text_field :name, class: 'border rounded p-2 w-full' %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :category %>
+    <%= f.text_field :category, class: 'border rounded p-2 w-full' %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.submit board.new_record? ? "Crear" : "Editar", class: "bg-blue-400 text-white rouded p-4 hover:bg-blue-600" %>
+  </div>
+<% end %>
